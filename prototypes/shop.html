@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop all | Deskform</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--text-base)/var(--leading-body) var(--font-sans); }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font-weight: var(--weight-medium); }
+    h1, h2 { letter-spacing: var(--tracking-title); line-height: var(--leading-title); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { color: inherit; font: inherit; }
+    button, select { cursor: pointer; }
+    :focus-visible { outline: calc(var(--line) * 2) solid var(--accent); outline-offset: var(--space-1); }
+    [hidden] { display: none !important; }
+    img { display: block; width: 100%; height: auto; }
+    svg { inline-size: var(--space-5); block-size: var(--space-5); flex: none; }
+    .wrap { width: min(100% - 2 * var(--gutter), var(--max-width)); margin-inline: auto; }
+    .skip { position: absolute; inset: var(--space-3) auto auto var(--space-3); z-index: 2; }
+    .skip:not(:focus) { clip-path: inset(50%); }
+    .site-head { border-bottom: var(--line) solid var(--border); }
+    .head-inner { min-height: calc(var(--space-16) + var(--space-1)); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-3); }
+    .brand { width: fit-content; display: inline-flex; align-items: center; gap: var(--space-2); font-weight: var(--weight-semibold); font-size: var(--text-xl); letter-spacing: -.06em; line-height: 1; }
+    .brand-icon { width: var(--space-8); height: var(--space-8); border-radius: var(--radius); display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); }
+    .nav, .tools { display: flex; align-items: center; gap: var(--space-5); white-space: nowrap; }
+    .nav a, .tools a { display: inline-flex; align-items: center; min-height: var(--tap); gap: var(--space-2); }
+    .nav a[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: var(--space-2); }
+    .tools { justify-content: end; }
+    .tools a { justify-content: center; min-width: var(--tap); }
+    .quiet { color: var(--muted); }
+    .overline { font-size: var(--text-overline); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3); min-height: var(--tap); padding: var(--space-3) var(--space-5);
+      background: var(--accent); color: var(--accent-ink); border: var(--line) solid var(--accent); border-radius: var(--radius); font-weight: var(--weight-medium); }
+    .button:hover { background: var(--accent-hover); }
+    .text-link { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: var(--weight-medium); color: var(--accent); }
+    .text-link:hover, .nav a:hover, .tools a:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+    .card-image { overflow: hidden; background: var(--surface-warm); border-radius: var(--radius); }
+    .card-image img { aspect-ratio: 1.04; object-fit: cover; }
+    a.card-image { display: block; }
+    a.card-image:hover img { scale: 1.025; }
+    .card-meta { display: grid; gap: var(--space-1); padding-block: var(--space-3); }
+    .card h3 { font-size: var(--text-body); }
+    .card-category, .card-price { font-size: var(--text-sm); color: var(--muted); }
+    .card-price { font-variant-numeric: tabular-nums; }
+    .site-foot { margin-top: var(--section-gap); border-top: var(--line) solid var(--border); }
+    .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4); padding-block: var(--space-6); font-size: var(--text-sm); }
+    @media (max-width: 48rem) {
+      .head-inner { grid-template-columns: 1fr auto; }
+      .nav { display: none; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+    }
+
+
+    .shop-intro { padding-block: var(--space-12) var(--space-8); }
+    h1 { font-size: var(--text-page); }
+    .shop-intro p { margin-top: var(--space-3); font-size: var(--text-body); }
+    .filters { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3); padding-block: var(--space-4); border-block: var(--line) solid var(--border); }
+    .chips, .filter-fields { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+    .chips label { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-4); border-radius: var(--radius-pill); border: var(--line) solid var(--border-strong); cursor: pointer; font-size: var(--text-sm); }
+    .chips input, .visually-hidden { position: absolute; clip-path: inset(50%); }
+    .chips label:has(:checked) { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .chips label:has(:focus-visible) { outline: calc(var(--line) * 2) solid var(--accent); outline-offset: var(--space-1); }
+    .search-field { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); }
+    .search-field, select { min-height: var(--tap); border: var(--line) solid var(--border-strong); border-radius: var(--radius); background: var(--surface); }
+    .search-field input { border: 0; background: none; min-width: 0; width: 13ch; }
+    .search-field input:focus-visible { outline: none; }
+    .search-field:focus-within { outline: calc(var(--line) * 2) solid var(--accent); }
+    select { padding-inline: var(--space-3); }
+    .result-row { display: flex; justify-content: space-between; margin-block: var(--space-5); font-size: var(--text-sm); }
+    .empty { padding: var(--space-10); background: var(--surface-warm); border-radius: var(--radius); }
+
+  </style>
+</head>
+<body>
+  <a class="button skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="index.html" aria-label="Deskform home"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M6 8v9m12-9v9M4 13h16"/></svg></span>deskform.</a>
+      <nav class="nav" aria-label="Main">
+        <a href="shop.html" aria-current="page">Shop all</a><a href="index.html#categories">Categories</a>
+      </nav>
+      <div class="tools"><a href="shop.html#search" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></a><a href="product.html#cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Zm4 1V6a3 3 0 0 1 6 0v3"/></svg> Cart</a></div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="shop-intro">
+      <h1>Shop all</h1>
+      <p class="quiet">Stands, mats, and organizers for a more considered workspace.</p>
+    </div>
+    <form class="filters" aria-label="Filter products">
+      <div class="chips" role="group" aria-label="Category">
+        <label><input type="radio" name="category" value="" checked>All products</label>
+        <label><input type="radio" name="category" value="Stands">Stands</label>
+        <label><input type="radio" name="category" value="Desk mats">Desk mats</label>
+        <label><input type="radio" name="category" value="Organizers">Organizers</label>
+      </div>
+      <div class="filter-fields">
+        <label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span class="visually-hidden">Search products</span>
+          <input type="search" id="search" name="q" placeholder="Search products">
+        </label>
+        <label class="visually-hidden" for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <option value="newest">Newest first</option>
+          <option value="price-asc">Price low to high</option>
+          <option value="price-desc">Price high to low</option>
+        </select>
+      </div>
+    </form>
+    <div class="result-row quiet"><p id="results" role="status">4 products</p><p>Prices in NOK</p></div>
+    <div class="product-grid" aria-label="Products">
+      <article class="card" data-category="Stands" data-price="649">
+          <a class="card-image" href="product.html" aria-label="Oak Monitor Riser"><img src="images/riser.webp" alt="Solid oak monitor riser with two block legs" width="512" height="512"></a>
+          <div class="card-meta">
+            <p class="card-category">Stands</p>
+            <h3><a href="product.html">Oak Monitor Riser</a></h3>
+            <p class="card-price">From 649 kr</p>
+          </div>
+        </article><article class="card" data-category="Desk mats" data-price="349">
+          <div class="card-image"><img src="images/mat.webp" alt="Olive felt desk mat with a cream keyboard" width="512" height="512"></div>
+          <div class="card-meta">
+            <p class="card-category">Desk mats</p>
+            <h3>Felt Desk Mat</h3>
+            <p class="card-price">From 349 kr</p>
+          </div>
+        </article><article class="card" data-category="Organizers" data-price="279">
+          <div class="card-image"><img src="images/tray.webp" alt="Carved oak tray with two shallow compartments" width="512" height="512"></div>
+          <div class="card-meta">
+            <p class="card-category">Organizers</p>
+            <h3>Oak Catchall Tray</h3>
+            <p class="card-price">279 kr</p>
+          </div>
+        </article><article class="card" data-category="Stands" data-price="449">
+          <div class="card-image"><img src="images/stand.webp" alt="A charcoal steel laptop stand on a warm off-white surface" width="512" height="512"></div>
+          <div class="card-meta">
+            <p class="card-category">Stands</p>
+            <h3>Arc Laptop Stand</h3>
+            <p class="card-price">449 kr</p>
+          </div>
+        </article>
+    </div>
+    <p class="empty" id="empty" hidden>No products match this search. Try a different name or category.</p>
+  </main>
+  <footer class="site-foot"><div class="wrap foot-inner">
+    <a class="brand" href="index.html">deskform.</a>
+    <p class="quiet">Shipping within Norway · NOK</p>
+  </div></footer>
+  <script>
+    const filters = document.querySelector('.filters');
+    const cards = [...document.querySelectorAll('.card')];
+    const params = new URLSearchParams(location.search);
+    for (const input of filters.elements) {
+      const value = params.get(input.name);
+      if (input.type === 'radio') { if (value === input.value) input.checked = true; }
+      else if (value) input.value = value;
+    }
+    function showMatchingProducts() {
+      const { category, q, sort } = Object.fromEntries(new FormData(filters));
+      const matches = cards.filter(card => (!category || category === card.dataset.category) &&
+        card.querySelector('h3').textContent.toLowerCase().includes(q.trim().toLowerCase()));
+      if (sort.startsWith('price')) matches.sort((a, b) => (a.dataset.price - b.dataset.price) * (sort === 'price-asc' ? 1 : -1));
+      for (const card of cards) card.hidden = !matches.includes(card);
+      for (const card of matches) card.parentElement.append(card);
+      document.querySelector('#results').textContent = matches.length + (matches.length === 1 ? ' product' : ' products');
+      document.querySelector('#empty').hidden = matches.length > 0;
+    }
+    filters.addEventListener('submit', event => event.preventDefault());
+    filters.addEventListener('input', () => {
+      const selection = [...new FormData(filters)].filter(([key, value]) => value && !(key === 'sort' && value === 'newest'));
+      const query = new URLSearchParams(selection).toString();
+      if (location.protocol !== 'file:') history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+      showMatchingProducts();
+    });
+    showMatchingProducts();
+  </script>
+</body>
+</html>
