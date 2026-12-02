@@ -20,6 +20,25 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Demo catalog
+
+Set `DATABASE_URL` in the environment or in the ignored `.env.local` file.
+Use a Node.js release with `process.loadEnvFile` support, such as Node.js 22 or
+later, to run the database commands.
+
+Confirm the URL points to your Neon demo database before applying the migration
+and seed. Both commands are explicit. The seed can be rerun and preserves existing
+rows.
+
+```bash
+npm run db:migrate
+npm run db:seed
+```
+
+When changing the schema, generate and review the SQL with
+`npm run db:generate` before applying it. Set `DATABASE_URL` in Vercel Preview
+and Production for the server-rendered catalog.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

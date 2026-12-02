@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-background: #faf9f6;
+  --color-surface: #fffefa;
+  --color-warm: #efebe2;
+  --color-oak: #e5d8c5;
+  --color-olive: #e8eadf;
+  --color-border: #dedbd3;
+  --color-foreground: #232520;
+  --color-muted: #595d53;
+  --color-accent: #424d34;
+  --color-accent-ink: #fffefa;
+
+  --text-overline: .6875rem;
+  --text-body: 1.0625rem;
+  --text-section: clamp(1.8rem, 3.5vw, 3rem);
+  --text-hero: clamp(2.9rem, 5.8vw, 5.6rem);
+  --tracking-title: -.065em;
+  --tracking-label: .13em;
+  --leading-title: .99;
+  --leading-body: 1.55;
+
+  --spacing-gutter: clamp(1rem, 4vw, 4rem);
+  --spacing-hero-inset: clamp(1.5rem, 4vw, 4.5rem);
+  --spacing-section: clamp(2.5rem, 5vw, 5rem);
+  --container-site: 90rem;
+  --radius-card: .375rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: light;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
 }
