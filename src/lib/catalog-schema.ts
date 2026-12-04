@@ -1,5 +1,7 @@
 import { sql } from "drizzle-orm";
-import { boolean, check, integer, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
+import { boolean, check, integer, jsonb, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
+
+type ProductSpecification = { label: string; value: string };
 
 export const categories = pgTable("categories", {
   id: uuid().primaryKey().defaultRandom(),
@@ -17,12 +19,15 @@ export const products = pgTable("products", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   coverPath: text("cover_path").notNull(),
   coverAlt: text("cover_alt").notNull(),
+  description: text(),
+  specifications: jsonb().$type<ProductSpecification[]>(),
 });
 
 export const sizeVariants = pgTable("size_variants", {
   id: uuid().primaryKey().defaultRandom(),
   productId: uuid("product_id").notNull().references(() => products.id),
   label: text().notNull(),
+  dimensions: text(),
   priceMinor: integer("price_minor").notNull(),
   stockOnHand: integer("stock_on_hand").notNull(),
 }, (table) => [

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export function StorefrontHeader({ page }: { page: "home" | "shop" }) {
+export function StorefrontHeader({ page }: { page: "home" | "shop" | "product" }) {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-20 focus:rounded-card focus:bg-surface focus:px-4 focus:py-3">
